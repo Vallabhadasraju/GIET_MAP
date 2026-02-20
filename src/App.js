@@ -1,24 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import HomePage from "./pages/HomePage";
+import MapCampusView from "./components/mapview";
+import CanteensPage from "./pages/CanteensPage";
+import HostelsPage from "./pages/HostelsPage";
+import LibraryPage from "./pages/LibraryPage";
+import EventsPage from "./pages/EventsPage";
+import TemplesPage from "./pages/TemplesPage";
+
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/map" element={<MapCampusView />} />
+      
+        <Route path="/canteens" element={<CanteensPage />} />
+        <Route path="/hostels" element={<HostelsPage />} />
+        <Route path="/library" element={<LibraryPage />} />
+        <Route path="/events" element={<EventsPage />} />
+        <Route path="/temples" element={<TemplesPage />} />
+      </Routes>
+    </Router>
   );
 }
 

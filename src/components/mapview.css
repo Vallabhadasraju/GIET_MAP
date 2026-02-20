@@ -1,0 +1,199 @@
+/* Map View – Visual polish and consistent controls */
+.map-header {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(245,246,255,0.92));
+  border: 1px solid rgba(17,24,39,0.08);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  z-index: 1000;
+}
+
+/* Combined emoji + label marker */
+.combined-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.combined-icon .emoji {
+  font-size: 22px;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.combined-icon .label {
+  font-size: 12px;
+  font-weight: bold;
+  background: white;
+  border: 1px solid #ccc;
+  padding: 2px 6px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
+  transform: translateY(-2px);
+}
+
+/* Search Input Box */
+.search-input {
+  padding: 10px 14px;
+  font-size: 14px;
+  border: 1px solid rgba(17,24,39,0.15);
+  border-radius: 12px;
+  background: #f8fafc;
+  color: #0f172a;
+  width: 260px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.search-input::placeholder { color: #64748b; }
+.search-input:focus {
+  border-color: #3b82f6;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+/* Modern Direction Button with arrow icon */
+.direction-btn-modern {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  border: 1px solid rgba(255,255,255,0.35);
+  padding: 12px;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+}
+.direction-btn-modern:hover { transform: translateY(-1px) scale(1.06); filter: brightness(1.02); }
+.direction-btn-modern:active { transform: scale(0.98); }
+
+/* Dropdown Panel */
+.direction-panel {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  background: rgba(255,255,255,0.96);
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(17,24,39,0.08);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+  z-index: 1000;
+}
+
+/* Select Fields */
+.direction-panel select {
+  padding: 8px 12px;
+  border: 1px solid rgba(17,24,39,0.15);
+  border-radius: 10px;
+  font-size: 14px;
+  color: #0f172a;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.direction-panel select:hover { border-color: #3b82f6; }
+.direction-panel select:focus { box-shadow: 0 0 0 3px rgba(59,130,246,0.12); }
+
+/* Route Info Box (used by RoutingMachine) */
+.route-info-box {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 12px 16px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  font-size: 14px;
+  max-width: 250px;
+}
+
+.route-info-box h4 {
+  margin-top: 0;
+}
+
+.route-info-box ul,
+.route-info-box ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+/* Popup image inside marker info */
+.leaflet-popup-content img {
+  width: 100%;
+  max-height: 120px;
+  border-radius: 6px;
+  margin-top: 6px;
+  object-fit: cover;
+}
+
+/* Optional: Popup text style */
+.leaflet-popup-content {
+  font-size: 13px;
+  font-family: "Segoe UI", sans-serif;
+  line-height: 1.35;
+  padding: 4px;
+  animation: fadeIn 160ms ease;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(2px);} to { opacity: 1; transform: none;} }
+
+/* Full screen map */
+.leaflet-container {
+  height: 100vh;
+  width: 100%;
+}
+
+/* Category Buttons */
+.category-buttons {
+  position: absolute;
+  top: 90px;
+  left: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background: rgba(255,255,255,0.96);
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(17,24,39,0.08);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+  z-index: 1000;
+}
+.category-buttons button {
+  padding: 9px 12px;
+  border: none;
+  border-radius: 10px;
+  background: #f1f5f9;
+  cursor: pointer;
+  font-weight: 600;
+  color: #0f172a;
+  transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+.category-buttons button:hover {
+  background: #e2e8f0;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(15,23,42,0.08);
+}
+
+/* 🔁 Responsive Mobile Adjustments */
+@media (max-width: 600px) {
+  .map-header { flex-direction: column; align-items: stretch; gap: 8px; }
+  .search-input { width: 100%; }
+  .direction-panel { flex-direction: column; top: 92px; width: 92%; }
+  .direction-panel select { width: 100%; }
+  .category-buttons { grid-template-columns: 1fr; left: 10px; top: 70px; width: 92%; }
+}
